@@ -33,6 +33,7 @@ public class ProductDataInitializer {
         this.vendorRepository = vendorRepository;
     }
 
+    @org.springframework.core.annotation.Order(10)
     @EventListener(ApplicationReadyEvent.class)
     @Transactional
     public void seedProducts() {
