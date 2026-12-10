@@ -6,3 +6,18 @@ target/
 *.iml
 *.log
 logs/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+
+# Environment credentials
+.env
+!.env.example
+
+# Generated invoices
+invoices/
+
+# AI agent and Playwright files
+.agents/
+.playwright/
+.playwright-cli/
+test-results/
