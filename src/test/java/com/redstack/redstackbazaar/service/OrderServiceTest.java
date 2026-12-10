@@ -15,41 +15,28 @@ class OrderServiceTest {
 
     @Test
     void rejectsInsufficientStock() {
-
         OrderRepository orders = mock(OrderRepository.class);
         ProductRepository products = mock(ProductRepository.class);
         UserRepository users = mock(UserRepository.class);
-        @SuppressWarnings("unchecked")
-        ObjectProvider<OrderInvoiceGateway> invoices = mock(ObjectProvider.class);
-
+        InvoiceService invoices = mock(InvoiceService.class);
         OrderService service = new OrderService(orders, products, users, invoices);
-
         UUID customerId = UUID.randomUUID();
         UUID productId = UUID.randomUUID();
-
         AppUser customer = new AppUser("Test", "test@example.com", "unused",
                 Role.CUSTOMER);
-
         Product product = new Product();
         product.setStock(1);
-
         when(users.findById(customerId)).thenReturn(Optional.of(customer));
         when(products.findById(productId)).thenReturn(Optional.of(product));
-
         OrderItemRequest item = new OrderItemRequest();
         item.productId = productId;
         item.quantity = 2;
-
         OrderRequest request = new OrderRequest();
         request.items = List.of(item);
-
         var error = assertThrows(ResponseStatusException.class,
                 () -> service.placeOrder(customerId, request));
-
         assertEquals(409, error.getStatusCode().value());
-
         assertEquals(1, product.getStock());
-
         verifyNoInteractions(orders, invoices);
     }
 }
